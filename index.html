@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Volleyball Analysis — Client-Side (Advanced)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- TensorFlow.js + Pose Detection via CDN (the only script tags permitted) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.14.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@3.5.0/dist/pose-detection.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>🏐 Volleyball Analysis (Advanced)</h1>
+    <div id="statusBar" class="banner status"></div>
+    <div id="errorBar" class="banner error"></div>
+  </header>
+
+  <main class="layout">
+    <section class="left">
+      <div class="video-wrap">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+      </div>
+
+      <div class="controls">
+        <div class="row">
+          <button id="btnStartWebcam">Start Webcam</button>
+          <button id="btnStopWebcam" disabled>Stop</button>
+          <label class="file">
+            <input type="file" id="fileInput" accept="video/mp4,video/webm" />
+            <span>Upload Video</span>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Resolution
+            <select id="selResolution">
+              <option value="360">360p</option>
+              <option value="540" selected>540p</option>
+              <option value="720">720p</option>
+            </select>
+          </label>
+          <label>Stride
+            <input id="inpStride" type="number" min="1" max="6" value="2" />
+          </label>
+          <label>Backend
+            <select id="selBackend">
+              <option value="webgl">WebGL</option>
+              <option value="wasm">WASM</option>
+              <option value="cpu">CPU</option>
+            </select>
+          </label>
+          <span id="fpsBox" class="chip">FPS: --</span>
+        </div>
+
+        <div class="row">
+          <label><input type="checkbox" id="chkSkeleton" checked /> Show Skeletons</label>
+          <label><input type="checkbox" id="chkBallTrail" checked /> Ball Trail</label>
+          <label><input type="checkbox" id="chkLabels" checked /> Labels</label>
+          <label><input type="checkbox" id="chkCourt" /> Court Warp</label>
+        </div>
+
+        <div class="row">
+          <button id="btnExport">Export JSON</button>
+          <label class="file">
+            <input type="file" id="importJson" accept="application/json" />
+            <span>Import JSON</span>
+          </label>
+        </div>
+
+        <div class="row record">
+          <button id="btnEnableRecord">Enable Auto-Clips</button>
+          <button id="btnDisableRecord" disabled>Disable</button>
+          <span id="recStatus" class="chip">Recorder: off</span>
+        </div>
+      </div>
+
+      <div class="panels">
+        <div class="panel" id="teamPanel">
+          <h3>Teams</h3>
+          <div id="teamColors">
+            <div>Team A <span id="teamAColor" class="colorBox"></span></div>
+            <div>Team B <span id="teamBColor" class="colorBox"></span></div>
+          </div>
+          <div id="playersList"></div>
+        </div>
+
+        <div class="panel" id="eventsPanel">
+          <h3>Events</h3>
+          <ul id="eventsList"></ul>
+        </div>
+
+        <div class="panel" id="clipsPanel">
+          <h3>Clips</h3>
+          <div id="clipsGrid" class="grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="right" id="assistantRoot">
+      <!-- assistant.js mounts its UI here -->
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <small>All processing happens locally in your browser. HTTPS required for webcam.</small>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
